@@ -19,6 +19,14 @@
       The server issuing access tokens to the client after successfully
       authenticating the resource owner and obtaining authorization.
 
+## Token Types
+### Access Token
+    Access tokens are credentials used to access protected resources.
+
+### Refresh Token 
+    Refresh tokens are credentials used to request an access token from the _Authorization Server_ when 
+    the access token in invalid or expires or or to obtain additional access tokens with identical or narrower scope.
+
 ## OAuth2 Flow
      +--------+                               +---------------+
      |        |--(A)- Authorization Request ->|   Resource    |
@@ -68,7 +76,57 @@
 
 ## Authorization Grant Types
 ### Authorization Code
-The client redirects the _Resource Owner_ to the _Authorization Server_ to authenticate itself. The _Authorization Server_  post authentication of the _Resource Owner_ redirects the _Resource Owner_ back to the client with the authentication code. The benefit of this method is that the credentials used by _Resource Owner_ to authenticate live at _Resource Owner_ instead of client and the authentication code is sent directly back to the client.
+    The client redirects the _Resource Owner_ to the _Authorization Server_ to authenticate itself. 
+    The _Authorization     Server_  post authentication of the _Resource Owner_ redirects the _Resource Owner_ 
+    back to the client with the authentication code. The benefit of this method is that the credentials 
+    used by _Resource Owner_ to authenticate live at     _Resource Owner_ instead of client and the 
+    authentication code is sent directly back to the client.
 
 ### Implicit
-This is similar to authorizatoin code flow described above except in this case, the client is issued an access token by the _Authorization Server_ instead of being issued an authorization code(which would have later been used to get access token).
+    This is similar to authorizatoin code flow described above except in this case, the client is 
+    issued an access token by the _Authorization Server_ instead of being issued 
+    an authorization code(which would have later been used to get access token).
+
+### Resource Owner Password Credentials
+    The client uses resource owner credentials(i.e. username and password) as an authorization grant 
+    in order to get an access token from the _Authorization Server_
+
+### Client Credentials
+    The client uses its own credentials(i.e. username and password) as an authorization grant in order 
+    to get an access token from the _Authorization Server_
+
+## Access and Refresh Token Workflow
+      +--------+                                           +---------------+
+      |        |--(A)------- Authorization Grant --------->|               |
+      |        |                                           |               |
+      |        |<-(B)----------- Access Token -------------|               |
+      |        |               & Refresh Token             |               |
+      |        |                                           |               |
+      |        |                            +----------+   |               |
+      |        |--(C)---- Access Token ---->|          |   |               |
+      |        |                            |          |   |               |
+      |        |<-(D)- Protected Resource --| Resource |   | Authorization |
+      | Client |                            |  Server  |   |     Server    |
+      |        |--(E)---- Access Token ---->|          |   |               |
+      |        |                            |          |   |               |
+      |        |<-(F)- Invalid Token Error -|          |   |               |
+      |        |                            +----------+   |               |
+      |        |                                           |               |
+      |        |--(G)----------- Refresh Token ----------->|               |
+      |        |                                           |               |
+      |        |<-(H)----------- Access Token -------------|               |
+      +--------+           & Optional Refresh Token        +---------------+
+
+## Client Types
+### confidential
+    Clients which maintain their credentials like clients implemented on a secure server with restricted access
+    credentials.
+
+### public
+    Clients which can't maintain client credentials securely like web-browser based application
+
+## Client Authentication
+### Client Password
+    In this authentication, the _Authentication Server_ requires client to send client_id and client_secret
+        client_id: The client identifier that _Authentication Server_ knows to identify the client
+        client_secret: The client secret that is known to the _Authentication Server_ too to verify the client
