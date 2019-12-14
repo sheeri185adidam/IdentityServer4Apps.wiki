@@ -87,18 +87,27 @@
     used by _Resource Owner_ to authenticate live at     _Resource Owner_ instead of client and the 
     authentication code is sent directly back to the client.
 
+    Less-trusted(third party) apps have to use this method of authorization
+
 ### Implicit
-    This is similar to authorizatoin code flow described above except in this case, the client is 
+    This is similar to authorization code flow described above except in this case, the client is 
     issued an access token by the _Authorization Server_ instead of being issued 
     an authorization code(which would have later been used to get access token).
+
+    SPAs(Single-page javascript web-Applications) support this type of authorization.
 
 ### Resource Owner Password Credentials
     The client uses resource owner credentials(i.e. username and password) as an authorization grant 
     in order to get an access token from the _Authorization Server_
 
+    Highly-trusted(first party) apps have to use this method of authorization.
+
 ### Client Credentials
     The client uses its own credentials(i.e. username and password) as an authorization grant in order 
     to get an access token from the _Authorization Server_
+
+    Non-Interactive applications like webapps/server apps that don't require user interaction support this
+    type of authorization.
 
 ## Access and Refresh Token Workflow
       +--------+                                           +---------------+
