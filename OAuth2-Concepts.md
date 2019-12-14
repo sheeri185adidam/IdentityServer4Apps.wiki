@@ -1,8 +1,13 @@
 ## Definitions
    ### resource owner
-      An entity capable of granting access to a protected resource.
+      The resource owner is the user who authorizes an application to access their account. 
+      The application’s access to the user’s account is limited to the “scope” of the 
+      authorization granted (e.g. read or write access).
+
+    (RFC definition): An entity capable of granting access to a protected resource.
       When the resource owner is a person, it is referred to as an
       end-user.
+
 
    ### resource server
       The server hosting the protected resources, capable of accepting
@@ -127,6 +132,11 @@
 
 ## Client Authentication
 ### Client Password
-    In this authentication, the _Authentication Server_ requires client to send client_id and client_secret
-        client_id: The client identifier that _Authentication Server_ knows to identify the client
-        client_secret: The client secret that is known to the _Authentication Server_ too to verify the client
+    In this authentication, the _Authentication Server_ requires client to send client_id 
+    and client_secret 
+    **client_id**: The client identifier that _Authentication Server_ knows to
+    identify the client 
+    **client_secret**: The client secret that is known to the _Authentication Server_ too to verify the client
+    
+    The authorization server MUST support the HTTP Basic authentication scheme for authenticating 
+    clients that were issued a client password.
