@@ -32,6 +32,11 @@
     Refresh tokens are credentials used to request an access token from the _Authorization Server_ when 
     the access token in invalid or expires or or to obtain additional access tokens with identical or narrower scope.
 
+### JWT (JSON Web Tokens)
+    Even though an implementation of Authorization Server can use any format for tokens. 
+    JWT are widely used format for tokens. They are self-contained meaning tokens can be validated and verified
+    without any interaction with outside source.
+
 ## OAuth2 Flow
      +--------+                               +---------------+
      |        |--(A)- Authorization Request ->|   Resource    |
