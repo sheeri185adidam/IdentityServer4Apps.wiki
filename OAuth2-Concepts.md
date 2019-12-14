@@ -164,6 +164,3 @@
 
     Client Endpoint:
     Used by authorization server to redirect the authorization code to the client.
-
-## Workflows
-### Authorization Code Grant
