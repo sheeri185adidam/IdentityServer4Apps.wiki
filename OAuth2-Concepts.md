@@ -154,3 +154,13 @@
     
     The authorization server MUST support the HTTP Basic authentication scheme for authenticating 
     clients that were issued a client password.
+
+## Endpoints
+    Authorization Endpoint:
+    Used by client to obtain authorization from the resource owner.
+ 
+    Token Endpoint:
+    Used by client to obtain access token.
+
+    Client Endpoint:
+    Used by authorization server to redirect the authorization code to the client.
