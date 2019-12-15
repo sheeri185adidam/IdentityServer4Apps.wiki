@@ -27,4 +27,13 @@ OpenID Connect is an authentication layer(also called identity layer) on top of 
     5. The UserInfo Endpoint returns Claims about the End-User.
 
 ## ID Token
-Identity(ID) Token is represented as JSON Web Token(JWT)
+    Identity(ID) Token is represented as JSON Web Token(JWT)
+
+## Authentication
+    The OpenID Connect provider authenticates end user and returns upon success an
+    identity token, which the end user relies on. The Identity Token contains a list of Claims.
+
+    Authentication can be achieved in three ways:
+      1. Authorization Code Flow
+      2. Implicit Flow
+      3. Hybrid Flow
